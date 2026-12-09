@@ -1,836 +1,811 @@
 <!DOCTYPE html>
-
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portafolio de Evidencias | Cómputo en la Nube</title>
 
-```
-<style>
-    :root {
-        --rosa: #f7c8dc;
-        --rosa-claro: #fdeaf2;
-        --morado: #cdb7e9;
-        --morado-oscuro: #8170a8;
-        --azul: #b9dcf7;
-        --azul-oscuro: #617fa8;
-        --texto: #414255;
-        --blanco: #ffffff;
-    }
+    <style>
+        :root {
+            --rosa: #f7c8dc;
+            --rosa-claro: #fdeaf2;
+            --morado: #cdb7e9;
+            --morado-oscuro: #8170a8;
+            --azul: #b9dcf7;
+            --azul-oscuro: #617fa8;
+            --texto: #414255;
+            --blanco: #ffffff;
+        }
 
-    * {
-        box-sizing: border-box;
-        scroll-behavior: smooth;
-    }
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-    body {
-        margin: 0;
-        font-family: Arial, Helvetica, sans-serif;
-        color: var(--texto);
-        background: linear-gradient(
-            135deg,
-            #fff4f8,
-            #f4edfb,
-            #edf7ff
-        );
-        line-height: 1.6;
-    }
-
-    /* =========================
-       BARRA DE NAVEGACIÓN
-    ========================= */
-
-    nav {
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-
-        padding: 1rem 7%;
-
-        background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(12px);
-
-        box-shadow: 0 3px 15px rgba(80, 70, 120, 0.10);
-    }
-
-    .logo {
-        font-weight: bold;
-        font-size: 1.1rem;
-        color: var(--morado-oscuro);
-    }
-
-    nav ul {
-        list-style: none;
-        display: flex;
-        gap: 1.5rem;
-        margin: 0;
-        padding: 0;
-    }
-
-    nav a {
-        text-decoration: none;
-        color: var(--texto);
-        font-weight: 600;
-        transition: 0.3s;
-    }
-
-    nav a:hover {
-        color: var(--morado-oscuro);
-    }
-
-    /* =========================
-       PORTADA
-    ========================= */
-
-    .hero {
-        min-height: 88vh;
-
-        display: flex;
-        align-items: center;
-
-        padding: 5rem 10%;
-
-        background:
-            radial-gradient(
-                circle at 15% 30%,
-                rgba(247, 200, 220, 0.75),
-                transparent 30%
-            ),
-            radial-gradient(
-                circle at 85% 70%,
-                rgba(185, 220, 247, 0.75),
-                transparent 32%
-            ),
-            linear-gradient(
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--texto);
+            background: linear-gradient(
                 135deg,
-                #fff5f9,
-                #f1eafb,
-                #eef8ff
+                #fff4f8,
+                #f4edfb,
+                #edf7ff
             );
-    }
-
-    .hero-content {
-        max-width: 900px;
-    }
-
-    .small-title {
-        display: inline-block;
-        padding: 0.45rem 1rem;
-
-        border-radius: 30px;
-
-        background: linear-gradient(
-            90deg,
-            var(--rosa),
-            var(--morado),
-            var(--azul)
-        );
-
-        color: white;
-        font-weight: bold;
-        letter-spacing: 1px;
-        margin-bottom: 1.5rem;
-    }
-
-    .hero h1 {
-        margin: 0;
-        font-size: clamp(3rem, 7vw, 6rem);
-        line-height: 0.95;
-
-        background: linear-gradient(
-            90deg,
-            #d78fac,
-            #9078b8,
-            #659bc5
-        );
-
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-
-    .hero h2 {
-        margin: 1.5rem 0 0.3rem;
-        font-size: 1.7rem;
-        color: var(--texto);
-    }
-
-    .hero p {
-        max-width: 650px;
-        font-size: 1.1rem;
-        color: #66687a;
-    }
-
-    .hero-button {
-        display: inline-block;
-        margin-top: 1.5rem;
-
-        padding: 0.85rem 1.8rem;
-
-        border-radius: 30px;
-
-        background: linear-gradient(
-            90deg,
-            #e6a8c3,
-            #a990c9,
-            #8bbfe3
-        );
-
-        color: white;
-        text-decoration: none;
-        font-weight: bold;
-
-        box-shadow: 0 5px 15px rgba(120, 100, 150, 0.20);
-
-        transition: 0.3s;
-    }
-
-    .hero-button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(120, 100, 150, 0.25);
-    }
-
-    /* =========================
-       CONTENIDO GENERAL
-    ========================= */
-
-    .container {
-        width: 84%;
-        max-width: 1150px;
-        margin: auto;
-    }
-
-    .section-title {
-        margin-bottom: 3rem;
-    }
-
-    .section-title span {
-        font-size: 0.9rem;
-        font-weight: bold;
-        color: var(--morado-oscuro);
-        letter-spacing: 2px;
-    }
-
-    .section-title h2 {
-        margin: 0.4rem 0;
-        font-size: 2.4rem;
-    }
-
-    .section-title p {
-        max-width: 650px;
-        color: #707180;
-    }
-
-    /* =========================
-       RESUMEN
-    ========================= */
-
-    .overview {
-        padding: 6rem 0;
-    }
-
-    .overview-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 1.5rem;
-    }
-
-    .overview-item {
-        padding: 2rem;
-
-        background: rgba(255, 255, 255, 0.85);
-
-        border-radius: 20px;
-
-        box-shadow: 0 5px 20px rgba(90, 80, 120, 0.08);
-
-        border-left: 5px solid var(--morado);
-    }
-
-    .overview-item h3 {
-        margin-top: 0;
-        color: var(--morado-oscuro);
-    }
-
-    /* =========================
-       UNIDADES
-    ========================= */
-
-    .units {
-        padding: 6rem 0;
-    }
-
-    .unit-list {
-        display: flex;
-        flex-direction: column;
-        gap: 1.2rem;
-    }
-
-    .unit {
-        display: grid;
-        grid-template-columns: 120px 1fr auto;
-        align-items: center;
-        gap: 2rem;
-
-        padding: 1.8rem 2rem;
-
-        background: rgba(255, 255, 255, 0.90);
-
-        border-radius: 20px;
-
-        box-shadow: 0 5px 18px rgba(80, 70, 120, 0.08);
-
-        transition: 0.3s;
-    }
-
-    .unit:hover {
-        transform: translateX(7px);
-        box-shadow: 0 8px 25px rgba(80, 70, 120, 0.13);
-    }
-
-    .unit-number {
-        font-size: 3rem;
-        font-weight: bold;
-
-        background: linear-gradient(
-            135deg,
-            #e8a9c4,
-            #9d86c3,
-            #83b9dc
-        );
-
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-
-    .unit h3 {
-        margin: 0;
-        font-size: 1.3rem;
-    }
-
-    .unit p {
-        margin: 0.3rem 0 0;
-        color: #727383;
-    }
-
-    .pdf-button {
-        white-space: nowrap;
-
-        padding: 0.7rem 1.3rem;
-
-        border-radius: 25px;
-
-        text-decoration: none;
-        color: white;
-
-        background: linear-gradient(
-            90deg,
-            #e4a7c1,
-            #a78bc7,
-            #8bbce0
-        );
-
-        font-weight: bold;
-
-        transition: 0.3s;
-    }
-
-    .pdf-button:hover {
-        transform: scale(1.05);
-    }
-
-    /* =========================
-       ACERCA DE MÍ
-    ========================= */
-
-    .about {
-        padding: 6rem 0;
-    }
-
-    .about-box {
-        display: grid;
-        grid-template-columns: 0.8fr 2fr;
-        gap: 3rem;
-        align-items: center;
-
-        padding: 3rem;
-
-        background: linear-gradient(
-            135deg,
-            rgba(247, 200, 220, 0.45),
-            rgba(205, 183, 233, 0.45),
-            rgba(185, 220, 247, 0.45)
-        );
-
-        border-radius: 25px;
-    }
-
-    .about-name {
-        font-size: 2.5rem;
-        font-weight: bold;
-        color: var(--morado-oscuro);
-    }
-
-    .about-info p {
-        margin: 0.4rem 0;
-    }
-
-    .about-info strong {
-        color: var(--morado-oscuro);
-    }
-
-    /* =========================
-       PIE DE PÁGINA
-    ========================= */
-
-    footer {
-        text-align: center;
-
-        padding: 2rem;
-
-        background: linear-gradient(
-            90deg,
-            #f6cedd,
-            #d5c4e8,
-            #c2e0f5
-        );
-
-        color: #555568;
-    }
-
-    footer p {
-        margin: 0.2rem;
-    }
-
-    /* =========================
-       RESPONSIVE
-    ========================= */
-
-    @media (max-width: 800px) {
+            line-height: 1.6;
+        }
+
+        /* =========================
+           BARRA DE NAVEGACIÓN
+        ========================= */
 
         nav {
-            flex-direction: column;
-            gap: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 1rem 7%;
+
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+
+            box-shadow: 0 3px 15px rgba(80, 70, 120, 0.10);
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--morado-oscuro);
         }
 
         nav ul {
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.8rem;
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
         }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--morado-oscuro);
+        }
+
+        /* =========================
+           PORTADA
+        ========================= */
 
         .hero {
-            padding: 4rem 8%;
+            min-height: 82vh;
+
+            display: flex;
+            align-items: center;
+
+            padding: 5rem 10%;
+
+            background:
+                radial-gradient(
+                    circle at 15% 30%,
+                    rgba(247, 200, 220, 0.75),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 70%,
+                    rgba(185, 220, 247, 0.75),
+                    transparent 32%
+                ),
+                linear-gradient(
+                    135deg,
+                    #fff5f9,
+                    #f1eafb,
+                    #eef8ff
+                );
         }
 
-        .overview-grid {
-            grid-template-columns: 1fr;
+        .hero-content {
+            max-width: 900px;
         }
 
-        .unit {
-            grid-template-columns: 70px 1fr;
-        }
+        .small-title {
+            display: inline-block;
+            padding: 0.45rem 1rem;
 
-        .pdf-button {
-            grid-column: 2;
-            width: fit-content;
-        }
+            border-radius: 30px;
 
-        .about-box {
-            grid-template-columns: 1fr;
-        }
-    }
+            background: linear-gradient(
+                90deg,
+                var(--rosa),
+                var(--morado),
+                var(--azul)
+            );
 
-    @media (max-width: 500px) {
-
-        .container {
-            width: 90%;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            margin: 0;
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: 0.95;
+
+            background: linear-gradient(
+                90deg,
+                #d78fac,
+                #9078b8,
+                #659bc5
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .unit {
-            grid-template-columns: 1fr;
-            gap: 0.7rem;
+        .hero h2 {
+            margin: 1.5rem 0 0.3rem;
+            font-size: 1.7rem;
+            color: var(--texto);
+        }
+
+        .hero p {
+            max-width: 650px;
+            font-size: 1.1rem;
+            color: #66687a;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 1.5rem;
+
+            padding: 0.85rem 1.8rem;
+
+            border-radius: 30px;
+
+            background: linear-gradient(
+                90deg,
+                #e6a8c3,
+                #a990c9,
+                #8bbfe3
+            );
+
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+
+            box-shadow: 0 5px 15px rgba(120, 100, 150, 0.20);
+
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(120, 100, 150, 0.25);
+        }
+
+        /* =========================
+           CONTENIDO GENERAL
+        ========================= */
+
+        .container {
+            width: 84%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section-title {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title span {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--morado-oscuro);
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            margin: 0.4rem 0;
+            font-size: 2.4rem;
+        }
+
+        .section-title p {
+            max-width: 650px;
+            color: #707180;
+        }
+
+        /* =========================
+           RESUMEN
+        ========================= */
+
+        .overview {
+            padding: 5rem 0;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .overview-item {
+            padding: 2rem;
+
+            background: rgba(255, 255, 255, 0.85);
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 20px rgba(90, 80, 120, 0.08);
+
+            border-left: 5px solid var(--morado);
+        }
+
+        .overview-item h3 {
+            margin-top: 0;
+            color: var(--morado-oscuro);
+        }
+
+        /* =========================
+           UNIDADES Y ACTIVIDADES
+        ========================= */
+
+        .units {
+            padding: 5rem 0;
+        }
+
+        .unit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        details.unit-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 5px 18px rgba(80, 70, 120, 0.08);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        details.unit-card[open] {
+            box-shadow: 0 10px 26px rgba(80, 70, 120, 0.14);
+        }
+
+        summary.unit-header {
+            list-style: none;
+            cursor: pointer;
+            display: grid;
+            grid-template-columns: 110px 1fr auto;
+            align-items: center;
+            gap: 2rem;
+            padding: 1.6rem 2rem;
+        }
+
+        summary.unit-header::-webkit-details-marker {
+            display: none;
+        }
+
+        .unit-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+
+            background: linear-gradient(
+                135deg,
+                #e8a9c4,
+                #9d86c3,
+                #83b9dc
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .unit-title-group h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .unit-title-group p {
+            margin: 0.3rem 0 0;
+            color: #727383;
+            font-size: 0.95rem;
+        }
+
+        .toggle-pill {
+            padding: 0.55rem 1.15rem;
+            border-radius: 20px;
+            background: var(--rosa-claro);
+            color: var(--morado-oscuro);
+            font-weight: bold;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .activities-panel {
+            padding: 0 2rem 1.8rem 2rem;
+            border-top: 1px solid rgba(129, 112, 168, 0.14);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .activity-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: 14px;
+            background: linear-gradient(
+                135deg,
+                rgba(253, 234, 242, 0.65),
+                rgba(237, 247, 255, 0.65)
+            );
+        }
+
+        .activity-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--texto);
+        }
+
+        .empty-note {
+            margin: 1rem 0 0;
+            color: #727383;
+            font-size: 0.95rem;
         }
 
         .pdf-button {
-            grid-column: auto;
+            white-space: nowrap;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(
+                90deg,
+                #e4a7c1,
+                #a78bc7,
+                #8bbce0
+            );
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: 0.25s;
         }
-    }
-</style>
-```
 
+        .pdf-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* =========================
+           ACERCA DE MÍ
+        ========================= */
+
+        .about {
+            padding: 5rem 0;
+        }
+
+        .about-box {
+            display: grid;
+            grid-template-columns: 0.8fr 2fr;
+            gap: 3rem;
+            align-items: center;
+
+            padding: 3rem;
+
+            background: linear-gradient(
+                135deg,
+                rgba(247, 200, 220, 0.45),
+                rgba(205, 183, 233, 0.45),
+                rgba(185, 220, 247, 0.45)
+            );
+
+            border-radius: 25px;
+        }
+
+        .about-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--morado-oscuro);
+        }
+
+        .about-info p {
+            margin: 0.4rem 0;
+        }
+
+        .about-info strong {
+            color: var(--morado-oscuro);
+        }
+
+        /* =========================
+           PIE DE PÁGINA
+        ========================= */
+
+        footer {
+            text-align: center;
+
+            padding: 2rem;
+
+            background: linear-gradient(
+                90deg,
+                #f6cedd,
+                #d5c4e8,
+                #c2e0f5
+            );
+
+            color: #555568;
+        }
+
+        footer p {
+            margin: 0.2rem;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+            nav {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+
+            .hero {
+                padding: 4rem 8%;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            summary.unit-header {
+                grid-template-columns: 70px 1fr;
+            }
+
+            .toggle-pill {
+                grid-column: 2;
+                width: fit-content;
+            }
+
+            .about-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                width: 90%;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            summary.unit-header {
+                grid-template-columns: 1fr;
+                gap: 0.7rem;
+            }
+
+            .toggle-pill {
+                grid-column: auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-```
-<!-- =========================
-     NAVEGACIÓN
-========================== -->
+    <!-- =========================
+         NAVEGACIÓN
+    ========================== -->
+    <nav>
+        <div class="logo">KGG · PORTAFOLIO</div>
 
-<nav>
-    <div class="logo">KGG · PORTAFOLIO</div>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#unidades">Unidades</a></li>
+            <li><a href="#acerca">Sobre mí</a></li>
+        </ul>
+    </nav>
 
-    <ul>
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#unidades">Unidades</a></li>
-        <li><a href="#acerca">Sobre mí</a></li>
-    </ul>
-</nav>
+    <!-- =========================
+         PORTADA
+    ========================== -->
+    <header class="hero" id="inicio">
+        <div class="hero-content">
+            <span class="small-title">
+                PORTAFOLIO DE EVIDENCIAS
+            </span>
 
-
-<!-- =========================
-     PORTADA
-========================== -->
-
-<header class="hero" id="inicio">
-
-    <div class="hero-content">
-
-        <span class="small-title">
-            PORTAFOLIO DE EVIDENCIAS
-        </span>
-
-        <h1>
-            Cómputo<br>
-            en la Nube
-        </h1>
-
-        <h2>
-            Instituto Tecnológico de Saltillo
-        </h2>
-
-        <p>
-            Espacio digital destinado a recopilar y presentar
-            las evidencias, actividades y aprendizajes desarrollados
-            durante el curso.
-        </p>
-
-        <a href="#unidades" class="hero-button">
-            Explorar evidencias
-        </a>
-
-    </div>
-
-</header>
-
-
-<!-- =========================
-     RESUMEN DEL CURSO
-========================== -->
-
-<section class="overview">
-
-    <div class="container">
-
-        <div class="section-title">
-            <span>01 · INFORMACIÓN</span>
+            <h1>
+                Cómputo<br>
+                en la Nube
+            </h1>
 
             <h2>
-                Sobre este portafolio
+                Instituto Tecnológico de Saltillo
             </h2>
 
             <p>
-                Este sitio reúne los trabajos realizados durante
-                el curso de Cómputo en la Nube, organizados por
-                unidad para facilitar su consulta.
-            </p>
-        </div>
-
-
-        <div class="overview-grid">
-
-            <div class="overview-item">
-                <h3>05</h3>
-                <p>
-                    Unidades de aprendizaje
-                </p>
-            </div>
-
-            <div class="overview-item">
-                <h3>PDF</h3>
-                <p>
-                    Documentación y evidencias
-                </p>
-            </div>
-
-            <div class="overview-item">
-                <h3>Agosto - Diciembre 2026</h3>
-                <p>
-                    Periodo académico
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     UNIDADES
-========================== -->
-
-<section class="units" id="unidades">
-
-    <div class="container">
-
-        <div class="section-title">
-
-            <span>02 · EVIDENCIAS</span>
-
-            <h2>
-                Unidades de aprendizaje
-            </h2>
-
-            <p>
-                Selecciona una unidad para consultar
-                el documento correspondiente.
+                Espacio digital destinado a recopilar y presentar
+                las evidencias, actividades y aprendizajes desarrollados
+                durante el curso.
             </p>
 
+            <a href="#unidades" class="hero-button">
+                Explorar evidencias
+            </a>
         </div>
+    </header>
 
-
-        <div class="unit-list">
-
-
-            <!-- UNIDAD 1 -->
-
-            <article class="unit">
-
-                <div class="unit-number">
-                    01
-                </div>
-
-                <div>
-                    <h3>
-                        Unidad 1
-                    </h3>
-
-                    <p>
-                        Evidencias correspondientes
-                        a la primera unidad.
-                    </p>
-                </div>
-
-                <a
-                    href="unidad1_evidencias.pdf"
-                    target="_blank"
-                    class="pdf-button">
-                    Ver PDF
-                </a>
-
-            </article>
-
-
-            <!-- UNIDAD 2 -->
-
-            <article class="unit">
-
-                <div class="unit-number">
-                    02
-                </div>
-
-                <div>
-                    <h3>
-                        Unidad 2
-                    </h3>
-
-                    <p>
-                        Evidencias correspondientes
-                        a la segunda unidad.
-                    </p>
-                </div>
-
-                <a
-                    href="unidad2.pdf"
-                    target="_blank"
-                    class="pdf-button">
-                    Ver PDF
-                </a>
-
-            </article>
-
-
-            <!-- UNIDAD 3 -->
-
-            <article class="unit">
-
-                <div class="unit-number">
-                    03
-                </div>
-
-                <div>
-                    <h3>
-                        Unidad 3
-                    </h3>
-
-                    <p>
-                        Evidencias correspondientes
-                        a la tercera unidad.
-                    </p>
-                </div>
-
-                <a
-                    href="unidad3.pdf"
-                    target="_blank"
-                    class="pdf-button">
-                    Ver PDF
-                </a>
-
-            </article>
-
-
-            <!-- UNIDAD 4 -->
-
-            <article class="unit">
-
-                <div class="unit-number">
-                    04
-                </div>
-
-                <div>
-                    <h3>
-                        Unidad 4
-                    </h3>
-
-                    <p>
-                        Evidencias correspondientes
-                        a la cuarta unidad.
-                    </p>
-                </div>
-
-                <a
-                    href="unidad4.pdf"
-                    target="_blank"
-                    class="pdf-button">
-                    Ver PDF
-                </a>
-
-            </article>
-
-
-            <!-- UNIDAD 5 -->
-
-            <article class="unit">
-
-                <div class="unit-number">
-                    05
-                </div>
-
-                <div>
-                    <h3>
-                        Unidad 5
-                    </h3>
-
-                    <p>
-                        Evidencias correspondientes
-                        a la quinta unidad.
-                    </p>
-                </div>
-
-                <a
-                    href="unidad5.pdf"
-                    target="_blank"
-                    class="pdf-button">
-                    Ver PDF
-                </a>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     ACERCA DE MÍ
-========================== -->
-
-<section class="about" id="acerca">
-
-    <div class="container">
-
-        <div class="section-title">
-            <span>03 · PERFIL</span>
-
-            <h2>
-                Sobre mí
-            </h2>
-        </div>
-
-
-        <div class="about-box">
-
-            <div class="about-name">
-                Karyme<br>
-                González Gil
+    <!-- =========================
+         RESUMEN DEL CURSO
+    ========================== -->
+    <section class="overview">
+        <div class="container">
+            <div class="section-title">
+                <span>01 · INFORMACIÓN</span>
+                <h2>Sobre este portafolio</h2>
+                <p>
+                    Este sitio reúne los trabajos realizados durante
+                    el curso de Cómputo en la Nube, organizados por
+                    unidad y actividad para facilitar su consulta.
+                </p>
             </div>
 
+            <div class="overview-grid">
+                <div class="overview-item">
+                    <h3>05</h3>
+                    <p>Unidades de aprendizaje</p>
+                </div>
 
-            <div class="about-info">
+                <div class="overview-item">
+                    <h3>PDF</h3>
+                    <p>Actividades y evidencias documentadas</p>
+                </div>
 
+                <div class="overview-item">
+                    <h3>Agosto - Diciembre 2026</h3>
+                    <p>Periodo académico</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+         UNIDADES
+    ========================== -->
+    <section class="units" id="unidades">
+        <div class="container">
+            <div class="section-title">
+                <span>02 · EVIDENCIAS</span>
+                <h2>Unidades de aprendizaje</h2>
                 <p>
-                    <strong>Institución:</strong>
-                    Instituto Tecnológico de Saltillo
+                    Despliega una unidad para consultar cada actividad en formato PDF.
                 </p>
-
-                <p>
-                    <strong>Carrera:</strong>
-                    Ingeniería en Sistemas Computacionales
-                </p>
-
-                <p>
-                    <strong>Materia:</strong>
-                    Cómputo en la Nube
-                </p>
-
-                 <p>
-                    <strong>Semestre:</strong>
-                    9°
-                </p>
-
-                 <p>
-                    <strong>Edad:</strong>
-                    22 años
-                </p>
-
             </div>
 
+            <div class="unit-list">
+
+                <!-- UNIDAD 1 -->
+                <details class="unit-card" open>
+                    <summary class="unit-header">
+                        <div class="unit-number">01</div>
+                        <div class="unit-title-group">
+                            <h3>Unidad 1</h3>
+                            <p>6 actividades registradas en la carpeta Unidad1.</p>
+                        </div>
+                        <span class="toggle-pill">Ver actividades</span>
+                    </summary>
+
+                    <div class="activities-panel">
+                        <div class="activities-grid">
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 1.1</span>
+                                <a href="Unidad1/Actividad%201.1.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 1.2</span>
+                                <a href="Unidad1/Actividad%201.2.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 1.3</span>
+                                <a href="Unidad1/Actividad%201.3.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 1.4</span>
+                                <a href="Unidad1/Actividad%201.4.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 1.5</span>
+                                <a href="Unidad1/Actividad%201.5.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 1.6</span>
+                                <a href="Unidad1/Actividad%201.6.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- UNIDAD 2 -->
+                <details class="unit-card">
+                    <summary class="unit-header">
+                        <div class="unit-number">02</div>
+                        <div class="unit-title-group">
+                            <h3>Unidad 2</h3>
+                            <p>Evidencias correspondientes a la carpeta Unidad2.</p>
+                        </div>
+                        <span class="toggle-pill">Ver actividades</span>
+                    </summary>
+
+                    <div class="activities-panel">
+                        <!-- Copia y ajusta estos bloques .activity-item con los archivos reales de Unidad2 -->
+                        <div class="activities-grid">
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 2.1</span>
+                                <a href="Unidad2/Actividad%202.1.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+                        </div>
+                        <p class="empty-note">Ajusta el nombre y la ruta del archivo según los PDFs que subas en <code>Unidad2/</code>.</p>
+                    </div>
+                </details>
+
+                <!-- UNIDAD 3 -->
+                <details class="unit-card">
+                    <summary class="unit-header">
+                        <div class="unit-number">03</div>
+                        <div class="unit-title-group">
+                            <h3>Unidad 3</h3>
+                            <p>Evidencias correspondientes a la carpeta Unidad3.</p>
+                        </div>
+                        <span class="toggle-pill">Ver actividades</span>
+                    </summary>
+
+                    <div class="activities-panel">
+                        <div class="activities-grid">
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 3.1</span>
+                                <a href="Unidad3/Actividad%203.1.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+                        </div>
+                        <p class="empty-note">Ajusta el nombre y la ruta del archivo según los PDFs que subas en <code>Unidad3/</code>.</p>
+                    </div>
+                </details>
+
+                <!-- UNIDAD 4 -->
+                <details class="unit-card">
+                    <summary class="unit-header">
+                        <div class="unit-number">04</div>
+                        <div class="unit-title-group">
+                            <h3>Unidad 4</h3>
+                            <p>Evidencias correspondientes a la carpeta Unidad4.</p>
+                        </div>
+                        <span class="toggle-pill">Ver actividades</span>
+                    </summary>
+
+                    <div class="activities-panel">
+                        <div class="activities-grid">
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 4.1</span>
+                                <a href="Unidad4/Actividad%204.1.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+                        </div>
+                        <p class="empty-note">Ajusta el nombre y la ruta del archivo según los PDFs que subas en <code>Unidad4/</code>.</p>
+                    </div>
+                </details>
+
+                <!-- UNIDAD 5 -->
+                <details class="unit-card">
+                    <summary class="unit-header">
+                        <div class="unit-number">05</div>
+                        <div class="unit-title-group">
+                            <h3>Unidad 5</h3>
+                            <p>Evidencias correspondientes a la quinta unidad.</p>
+                        </div>
+                        <span class="toggle-pill">Ver actividades</span>
+                    </summary>
+
+                    <div class="activities-panel">
+                        <div class="activities-grid">
+                            <div class="activity-item">
+                                <span class="activity-name">Actividad 5.1</span>
+                                <a href="Unidad5/Actividad%205.1.KGG.pdf" target="_blank" class="pdf-button">Ver PDF</a>
+                            </div>
+                        </div>
+                        <p class="empty-note">Crea la carpeta <code>Unidad5</code> en el repo si vas a subir archivos ahí.</p>
+                    </div>
+                </details>
+
+            </div>
         </div>
+    </section>
 
-    </div>
+    <!-- =========================
+         ACERCA DE MÍ
+    ========================== -->
+    <section class="about" id="acerca">
+        <div class="container">
+            <div class="section-title">
+                <span>03 · PERFIL</span>
+                <h2>Sobre mí</h2>
+            </div>
 
-</section>
+            <div class="about-box">
+                <div class="about-name">
+                    Karyme<br>
+                    González Gil
+                </div>
 
+                <div class="about-info">
+                    <p>
+                        <strong>Institución:</strong>
+                        Instituto Tecnológico de Saltillo
+                    </p>
+                    <p>
+                        <strong>Carrera:</strong>
+                        Ingeniería en Sistemas Computacionales
+                    </p>
+                    <p>
+                        <strong>Materia:</strong>
+                        Cómputo en la Nube
+                    </p>
+                    <p>
+                        <strong>Semestre:</strong>
+                        9°
+                    </p>
+                    <p>
+                        <strong>Edad:</strong>
+                        22 años
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- =========================
-     FOOTER
-========================== -->
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer>
+        <p>Portafolio de Evidencias · Cómputo en la Nube</p>
+        <p>Instituto Tecnológico de Saltillo · 2026</p>
+    </footer>
 
-<footer>
-
-    <p>
-        Portafolio de Evidencias · Cómputo en la Nube
-    </p>
-
-    <p>
-        Instituto Tecnológico de Saltillo · 2026
-    </p>
-
-</footer>
-```
-
+    <script>
+        document.querySelectorAll("details.unit-card").forEach((card) => {
+            const pill = card.querySelector(".toggle-pill");
+            const updateLabel = () => {
+                if (pill) {
+                    pill.textContent = card.open ? "Ocultar" : "Ver actividades";
+                }
+            };
+            updateLabel();
+            card.addEventListener("toggle", updateLabel);
+        });
+    </script>
 </body>
 </html>
+  
